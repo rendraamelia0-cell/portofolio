@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amelia Putri Rendra — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F4F6FB;
+      --surface: #FFFFFF;
+      --navy: #0D2456;
+      --navy-mid: #152E6B;
+      --accent: #E05A2B;
+      --teal: #2BBFB0;
+      --text: #1A1F36;
+      --muted: #6B7A99;
+      --border: #E2E8F0;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV DOTS ─── */
+    .nav-dots {
+      position: fixed;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .nav-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      border: 1.5px solid rgba(255,255,255,0.55);
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav-dot.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.45);
+    }
+
+    .nav-dot::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 1.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      color: white;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      background: rgba(13,36,86,0.85);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .nav-dot:hover::before { opacity: 1; }
+
+    /* ─── SECTIONS ─── */
+    section {
+      min-height: 100vh;
+      padding: 5.5rem 2rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 2.75rem;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      background: var(--navy);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero .section-inner { position: relative; z-index: 2; }
+
+    .hero-greeting {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 9vw, 5.8rem);
+      font-weight: 900;
+      line-height: 0.95;
+      margin-bottom: 0.6rem;
+      color: white;
+    }
+
+    .hero-name span {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero-tagline {
+      font-size: 0.85rem;
+      color: var(--teal);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-bio {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.72);
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.48rem 1rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 100px;
+      transition: all 0.25s;
+    }
+
+    .social-link:hover {
+      color: white;
+      border-color: var(--teal);
+      background: rgba(43,191,176,0.12);
+    }
+
+    .social-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ECG */
+    .ecg-wrap {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      opacity: 0.12;
+    }
+
+    .ecg-line {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: ecg-draw 3s ease forwards 0.4s;
+    }
+
+    @keyframes ecg-draw { to { stroke-dashoffset: 0; } }
+
+    /* grid bg */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: 0;
+    }
+
+    /* ─── EDUCATION ─── */
+    #education { background: var(--bg); }
+
+    .edu-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      position: relative;
+      padding-left: 3.5rem;
+    }
+
+    .edu-timeline::before {
+      content: '';
+      position: absolute;
+      left: 1.1rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--teal));
+      border-radius: 2px;
+    }
+
+    .edu-item {
+      position: relative;
+    }
+
+    .edu-item::before {
+      content: '';
+      position: absolute;
+      left: -2.4rem;
+      top: 0.6rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .edu-period {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-school {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-detail {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), #F07B4A);
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 100px;
+      margin-top: 0.6rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── EXPERIENCE ─── */
+    #experience {
+      background: var(--navy);
+      color: white;
+    }
+
+    #experience .section-title { color: white; }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .exp-card {
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 1.6rem;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.09);
+    }
+
+    .exp-type {
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: white;
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-org {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.48);
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-period {
+      font-size: 0.73rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .exp-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .exp-card ul li {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.55;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .exp-card ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-size: 0.68rem;
+    }
+
+    /* ─── SKILLS ─── */
+    #skills { background: var(--bg); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.25rem;
+    }
+
+    .skill-group h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .skill-tag {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 0.33rem 0.78rem;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .skill-tag.hi {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+
+    /* ─── PROJECTS ─── */
+    #projects {
+      background: var(--navy-mid);
+      color: white;
+    }
+
+    #projects .section-title { color: white; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.32);
+    }
+
+    .proj-thumb {
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-thumb-a { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+    .proj-thumb-b { background: linear-gradient(135deg, #0a4d68, #088395, #05BFDB); }
+    .proj-thumb-c { background: linear-gradient(135deg, #0F1F4D, #1a3480, #FF4D1A); }
+
+    .proj-thumb-icon { font-size: 3.8rem; z-index: 1; }
+
+    .proj-thumb::after {
+      content: '↗';
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .proj-body {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proj-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .proj-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: rgba(43,191,176,0.1);
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .proj-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .proj-body p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.58);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .proj-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ─── CERTIFICATES ─── */
+    #certificates { background: var(--bg); }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .cert-card:hover {
+      box-shadow: 0 10px 36px rgba(13,36,86,0.1);
+      transform: translateY(-3px);
+    }
+
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--accent), var(--teal));
+    }
+
+    .cert-icon {
+      font-size: 1.9rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .cert-issuer {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.38rem;
+    }
+
+    .cert-card h3 {
+      font-family: var(--font-display);
+      font-size: 0.97rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .cert-date {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .cert-desc {
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ─── FADE UP ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      section { padding: 4rem 1.25rem 3rem; }
+      .nav-dots { display: none; }
+      .edu-timeline { padding-left: 2.75rem; }
+      .edu-timeline::before { left: 0.8rem; }
+      .edu-item::before { left: -1.95rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ecg-line { animation: none; stroke-dashoffset: 0; }
+      .fade-up { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" aria-label="Section navigation">
+  <button class="nav-dot active" data-target="hero"         data-label="Home"></button>
+  <button class="nav-dot"        data-target="education"    data-label="Education"></button>
+  <button class="nav-dot"        data-target="experience"   data-label="Experience"></button>
+  <button class="nav-dot"        data-target="skills"       data-label="Skills"></button>
+  <button class="nav-dot"        data-target="projects"     data-label="Projects"></button>
+  <button class="nav-dot"        data-target="certificates" data-label="Certificates"></button>
+</nav>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!--  SECTION 1 — HERO                         -->
+<!-- ══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="section-inner">
+    <p class="hero-greeting">Hi, I'm</p>
+    <h1 class="hero-name">Amelia<br/><span>Putri Rendra</span></h1>
+    <p class="hero-tagline">Hospital Administration &nbsp;×&nbsp; Digital Builder</p>
+    <p class="hero-bio">
+      Hospital Administration graduate with internship experience in healthcare institutions
+      and marketing experience gained during my studies. Alongside my academic and professional
+      journey, I independently learned web development and built three web applications focused
+      on healthcare, business, and education. I enjoy transforming ideas into functional digital
+      solutions and continuously exploring new technologies to improve user experiences and
+      solve real-world problems.
+    </p>
+    <div class="hero-socials">
+      <a href="mailto:rendraamelia0@gmail.com" class="social-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        Email
+      </a>
+      <a href="https://www.linkedin.com/in/amelia-putri-rendra-b96459327" target="_blank" rel="noopener" class="social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect x="2" y="9" width="4" height="12"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+        LinkedIn
+      </a>
+      <a href="https://www.instagram.com/ameliarndr" target="_blank" rel="noopener" class="social-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+        Instagram
+      </a>
+      <a href="https://wa.me/6287731380991" target="_blank" rel="noopener" class="social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+        </svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- ECG decoration -->
+  <div class="ecg-wrap">
+    <svg viewBox="0 0 1400 80" fill="none" preserveAspectRatio="none" style="width:100%;display:block;">
+      <path class="ecg-line"
+        d="M0,50 L80,50 L100,50 L115,10 L125,70 L138,20 L148,50 L280,50 L300,50 L315,10 L325,70 L338,20 L348,50 L480,50 L500,50 L515,10 L525,70 L538,20 L548,50 L680,50 L700,50 L715,10 L725,70 L738,20 L748,50 L880,50 L900,50 L915,10 L925,70 L938,20 L948,50 L1080,50 L1100,50 L1115,10 L1125,70 L1138,20 L1148,50 L1400,50"
+        stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!--  SECTION 2 — EDUCATION                    -->
+<!-- ══════════════════════════════════════════ -->
+<section id="education">
+  <div class="section-inner">
+    <p class="section-label">Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-timeline">
+
+      <div class="edu-item fade-up">
+        <p class="edu-period">2019 — 2022</p>
+        <h3>SMAN 1 Kudus</h3>
+        <p class="edu-school">SMA Negeri 1 Kudus, Jawa Tengah</p>
+        <p class="edu-detail">Senior High School — Social Program</p>
+      </div>
+
+      <div class="edu-item fade-up" style="transition-delay:0.15s">
+        <p class="edu-period">2022 — 2026</p>
+        <h3>S1 Administrasi Rumah Sakit</h3>
+        <p class="edu-school">Universitas Muhammadiyah Kudus</p>
+        <p class="edu-detail">
+          Bachelor of Health in Hospital Administration.<br/>
+          GPA: 3.57 / 4.00 — Graduated in 3.5 years.<br/>
+          Active as Public Relations Officer at HIMARS (Hospital Administration Student Association).<br/>
+          <em>Thesis: The relationship between ongoing knowledge, education, and compliance with cleaning staff behavior in infection control and prevention.</em>
+        </p>
+        <span class="badge">✦ Cumlaude &nbsp;·&nbsp; 3.5 Years</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!--  SECTION 3 — EXPERIENCE                   -->
+<!-- ══════════════════════════════════════════ -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label" style="color:var(--teal)">Career</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-grid">
+
+      <div class="exp-card fade-up">
+        <p class="exp-type">Internship</p>
+        <h3>RSUD dr. Loekmono Hadi</h3>
+        <p class="exp-org">Rumah Sakit Umum Daerah, Kudus</p>
+        <p class="exp-period">May 2025 — August 2025</p>
+        <ul>
+          <li>Hospital Services: summarized patient data, provided patient care, and entered patient records</li>
+          <li>Staffing: checked letters and summarized reports into Excel using formulas</li>
+          <li>Finance: summarized financial data using Excel formulas, compiled payment receipts (SPJ) and budget realization letters</li>
+        </ul>
+      </div>
+
+      <div class="exp-card fade-up" style="transition-delay:0.1s">
+        <p class="exp-type">Work Experience</p>
+        <h3>Marketing & Administration</h3>
+        <p class="exp-org">During Study Period</p>
+        <p class="exp-period">February 2023 — July 2024</p>
+        <ul>
+          <li>Managed customer data and marketing activities using Microsoft Excel</li>
+          <li>Prepared regular sales and marketing performance reports for evaluation and decision making</li>
+          <li>Coordinated with internal teams on administrative and operational marketing needs</li>
+          <li>Supported promotional activities through structured data management and documentation</li>
+        </ul>
+      </div>
+
+      <div class="exp-card fade-up" style="transition-delay:0.2s">
+        <p class="exp-type">Organization</p>
+        <h3>Humas Leader — HIMARS</h3>
+        <p class="exp-org">Himpunan Mahasiswa Administrasi Rumah Sakit, UMKU</p>
+        <p class="exp-period">During Study Period</p>
+        <ul>
+          <li>Led the Public Relations division of the Hospital Administration Student Association</li>
+          <li>Managed communication and outreach with the public and university stakeholders</li>
+          <li>Trained in professional communication skills and public coordination</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!--  SECTION 4 — SKILLS                       -->
+<!-- ══════════════════════════════════════════ -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">Curriculum Vitae</p>
+    <h2 class="section-title">Skills & Competencies</h2>
+    <div class="skills-grid">
+
+      <div class="skill-group fade-up">
+        <h3>Technical Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag hi">Microsoft Excel</span>
+          <span class="skill-tag">VLOOKUP / XLOOKUP</span>
+          <span class="skill-tag">Data Analysis</span>
+          <span class="skill-tag hi">Python</span>
+          <span class="skill-tag">Streamlit / Vercel</span>
+          <span class="skill-tag">HTML / CSS / JS</span>
+          <span class="skill-tag hi">AI & LLM Integration</span>
+          <span class="skill-tag">Gemini API</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Data Entry & Reporting</span>
+          <span class="skill-tag">Microsoft Word</span>
+          <span class="skill-tag">PowerPoint</span>
+        </div>
+      </div>
+
+      <div class="skill-group fade-up" style="transition-delay:0.1s">
+        <h3>Soft Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag hi">Interpersonal Communication</span>
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">Adaptability</span>
+          <span class="skill-tag">Quick Learning</span>
+          <span class="skill-tag">Time Management</span>
+          <span class="skill-tag">Team Collaboration</span>
+        </div>
+      </div>
+
+      <div class="skill-group fade-up" style="transition-delay:0.2s">
+        <h3>Language</h3>
+        <div class="skill-tags">
+          <span class="skill-tag hi">Indonesian — Native</span>
+          <span class="skill-tag">English — Active / Passive</span>
+          <span class="skill-tag">TOEFL Score: 567</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!--  SECTION 5 — PROJECTS                     -->
+<!-- ══════════════════════════════════════════ -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label" style="color:var(--teal)">Built by Me</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <a href="https://mellmeows-xjpysvcygyrtrnxhdctwx7.streamlit.app/" target="_blank" rel="noopener" class="project-card fade-up">
+        <div class="proj-thumb proj-thumb-a">
+          <span class="proj-thumb-icon">🤖</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-stack">
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">Streamlit</span>
+            <span class="proj-tag">LLM</span>
+          </div>
+          <h3>AI Chatbot Web App</h3>
+          <p>An interactive AI-powered chatbot using Python and Streamlit. Features real-time conversations, session-based chat history, and large language model integration. Built independently as part of my self-learning journey in AI and API integration.</p>
+          <span class="proj-cta">View Live Project ↗</span>
+        </div>
+      </a>
+
+      <a href="https://medical-o.streamlit.app/" target="_blank" rel="noopener" class="project-card fade-up" style="transition-delay:0.12s">
+        <div class="proj-thumb proj-thumb-b">
+          <span class="proj-thumb-icon">🏥</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-stack">
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">Streamlit</span>
+            <span class="proj-tag">Healthcare AI</span>
+          </div>
+          <h3>AI Healthcare Web App</h3>
+          <p>AI-powered healthcare app featuring BMI Calculator, Calorie Calculator, Lab Result Interpretation, PDF Medical Report Upload, and AI-based health analysis via API integration. Built independently through self-learning and practical experimentation.</p>
+          <span class="proj-cta">View Live Project ↗</span>
+        </div>
+      </a>
+
+      <a href="https://ciwuihh.vercel.app/" target="_blank" rel="noopener" class="project-card fade-up" style="transition-delay:0.24s">
+        <div class="proj-thumb proj-thumb-c">
+          <span class="proj-thumb-icon">🛒</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-stack">
+            <span class="proj-tag">HTML</span>
+            <span class="proj-tag">CSS</span>
+            <span class="proj-tag">JavaScript</span>
+          </div>
+          <h3>CIWUIHH Business Website</h3>
+          <p>A responsive business website for a culinary brand featuring digital ordering, WhatsApp integration, customer testimonials, product showcase, payment info, and mobile-friendly UX. Designed and developed end-to-end.</p>
+          <span class="proj-cta">View Live Project ↗</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!--  SECTION 6 — CERTIFICATES                 -->
+<!-- ══════════════════════════════════════════ -->
+<section id="certificates">
+  <div class="section-inner">
+    <p class="section-label">Achievements</p>
+    <h2 class="section-title">Certificates</h2>
+    <div class="certs-grid">
+
+      <div class="cert-card fade-up">
+        <div class="cert-icon">🌐</div>
+        <p class="cert-issuer">Universitas Muhammadiyah Kudus · Language Laboratory Center</p>
+        <h3>TOEFL Prediction Test — Score 567</h3>
+        <p class="cert-date">February 5, 2026 &nbsp;·&nbsp; Reg. No. 202602050006</p>
+        <p class="cert-desc">Reading: 65 &nbsp;·&nbsp; Listening: 47 &nbsp;·&nbsp; Structure: 58. Demonstrates active-passive English proficiency for professional and academic contexts.</p>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:0.12s">
+        <div class="cert-icon">🤖</div>
+        <p class="cert-issuer">Hacktiv8 Indonesia · Maju Bareng AI (Google.org × ADB)</p>
+        <h3>LLM-Based Tools & Gemini API Integration for Data Scientists</h3>
+        <p class="cert-date">May 18 – May 26, 2026 &nbsp;·&nbsp; Issued June 2, 2026 &nbsp;·&nbsp; 10 Hours</p>
+        <p class="cert-desc">Completed intensive AI training on large language model tools and Gemini API integration, including a successfully developed final project. Part of the AI Opportunity Fund: Asia-Pacific program.</p>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:0.24s">
+        <div class="cert-icon">🏥</div>
+        <p class="cert-issuer">PPT-ARSI · Universitas Muhammadiyah Kudus</p>
+        <h3>Seminar Nasional — Peluang & Tantangan Layanan Kesehatan Era Digitalisasi</h3>
+        <p class="cert-date">December 17, 2022 &nbsp;·&nbsp; No. 2246/G-9/UMKU/XII/2022/143</p>
+        <p class="cert-desc">Participated in a national seminar on opportunities and challenges in hospital healthcare services during the digital era, hosted by the Hospital Administration Study Program at UMKU.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<script>
+  // ─── DOT NAVIGATION ───────────────────────
+  const dots    = document.querySelectorAll('.nav-dot');
+  const sections = document.querySelectorAll('section');
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const el = document.getElementById(dot.dataset.target);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const dotObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        dots.forEach(d => d.classList.toggle('active', d.dataset.target === id));
+        updateDotTheme(id);
+      }
+    });
+  }, { threshold: 0.45 });
+
+  sections.forEach(s => dotObserver.observe(s));
+
+  // change dot color based on bg darkness
+  function updateDotTheme(id) {
+    const dark = ['hero','experience','projects'];
+    const isDark = dark.includes(id);
+    dots.forEach(d => {
+      d.style.borderColor = isDark ? 'rgba(255,255,255,0.5)' : 'rgba(13,36,86,0.35)';
+      if (!d.classList.contains('active')) {
+        d.style.background = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(13,36,86,0.18)';
+      }
+    });
+  }
+
+    // ─── FADE UP ANIMATION ────────────────────
+  const fadeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+</script>
+
+</body>
+</html>
